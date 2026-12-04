@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دسترسی سریع دانشگاهی | دانشگاه آزاد اصفهان</title>
+  <style>
+    /* Direction: IAU blue on cool paper. One accent (amber), used only on focus. */
+    :root {
+      color-scheme: light;
+      --bg: #eef2f9;
+      --card: #ffffff;
+      --ink: #0f1c33;
+      --muted: #44546f;
+      --line: #c5d1e6;
+      --tile: #1b4f9c;
+      --tile-ink: #ffffff;
+      --tile-soft: #dce6f6;
+      --hover: #e2eaf7;
+      --focus: #b87400;
+      --title: "B Titr", "BTitr", "B Titr Bold", Tahoma, sans-serif;
+      --body: "B Nazanin", "BNazanin", "B Nazanin Bold", "Times New Roman", serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1526;
+      --card: #121f36;
+      --ink: #e9f0fc;
+      --muted: #a3b4d0;
+      --line: #26385a;
+      --tile: #7fb0f5;
+      --tile-ink: #08162b;
+      --tile-soft: #162a4a;
+      --hover: #1a2d4d;
+      --focus: #f0b84a;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+      font-family: var(--body); font-weight: 700; font-size: 16px; line-height: 1.7;
+    }
+    a, button, label[for], summary { cursor: pointer; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--focus); outline-offset: 3px;
+    }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .wrap { width: min(920px, calc(100% - clamp(24px, 6vw, 64px))); margin: 0 auto; padding: 16px 0 40px; }
+
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .uni { margin: 0; font-size: 14px; color: var(--muted); }
+    .theme {
+      display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0;
+      font: inherit; color: var(--ink); background: var(--card);
+      border: 2px solid var(--line); border-radius: 8px;
+    }
+    .theme:hover { background: var(--hover); border-color: var(--tile); }
+    .theme:active { transform: translateY(1px); background: var(--line); }
+    .theme svg { pointer-events: none; }
+
+    h1 { font-family: var(--title); font-size: clamp(24px, 4.5vw, 36px); line-height: 1.5; margin: clamp(24px, 5vw, 40px) 0 6px; font-weight: 400; letter-spacing: 0; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 15px; max-width: 64ch; }
+
+    .find { margin: 24px 0 6px; display: flex; gap: 8px; align-items: stretch; }
+    .field { position: relative; flex: 1; }
+    .search {
+      width: 100%; min-height: 48px; font: inherit; font-weight: 700; font-size: 15px; color: var(--ink);
+      background: transparent; border: 2px solid var(--ink); border-radius: 6px; padding: 10px 14px;
+    }
+    .search::placeholder { color: var(--muted); opacity: 1; }
+    .count { margin: 0 0 20px; font-size: 13px; color: var(--muted); min-height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    h2 { font-family: var(--title); font-size: 14px; font-weight: 400; margin: 0 0 12px; color: var(--muted); }
+    .group { margin-bottom: 36px; }
+
+    .host { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, "SF Mono", Consolas, monospace; text-align: right; }
+
+    /* One group: every link is the same bordered button, in a grid that adapts to the width */
+    .dir { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .row {
+      display: flex; align-items: flex-start; gap: 14px;
+      min-height: 96px; padding: 14px 16px; text-decoration: none; color: var(--ink);
+      background: var(--card); border: 2px solid var(--ink); border-radius: 10px;
+      box-shadow: 0 3px 0 var(--ink); flex: 1;
+    }
+    .ico { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; background: var(--tile); color: var(--tile-ink); }
+    .txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+    .row:hover { background: var(--tile-soft); border-color: var(--tile); box-shadow: 0 3px 0 var(--tile); }
+    .row:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tile); }
+    .row .name { font-family: var(--title); font-weight: 400; font-size: 16px; line-height: 1.6; }
+    .row .desc { color: var(--muted); font-size: 15px; font-weight: 700; line-height: 1.6; }
+    .row .host { font-size: 11px; color: var(--muted); align-self: flex-start; overflow-wrap: anywhere; }
+
+    .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+    /* Theme toggle sits on its own at the far end; reorganize + reset grouped */
+    #theme { margin-inline-start: auto; }
+    /* Reset button's slot is always reserved (invisible until sorting mode), so
+       nothing ever shifts when it appears — desktop and mobile alike. */
+    #reset[hidden] { display: inline-grid !important; visibility: hidden; }
+    .theme[aria-pressed="true"] { background: var(--tile); color: var(--tile-ink); border-color: var(--tile); }
+
+    /* Reorder mode: controls slide/fade in under each button, links stop opening */
+    .dir > li { display: flex; flex-direction: column; gap: 8px; position: relative; }
+    .ctl {
+      display: flex; align-items: center; gap: 8px;
+      max-height: 0; opacity: 0; overflow: hidden;
+      transform: translateY(-4px);
+    }
+    body.sorting .ctl { max-height: 60px; opacity: 1; transform: translateY(0); }
+    .cb {
+      width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+      font: inherit; color: var(--ink); background: var(--card);
+      border: 2px solid var(--ink); border-radius: 8px;
+    }
+    .cb:hover { background: var(--tile-soft); border-color: var(--tile); }
+    .cb:active { transform: translateY(2px); }
+    .cb:disabled { opacity: .4; cursor: not-allowed; background: var(--card); border-color: var(--line); transform: none; }
+    .cb svg { pointer-events: none; }
+    .grip { margin-inline-start: auto; width: 56px; cursor: grab; touch-action: none; user-select: none; }
+    body.sorting .row { pointer-events: none; border-style: dashed; box-shadow: none; }
+    body.sorting .row:hover,
+    body.sorting .dir > li.dragging .row { box-shadow: none; }
+    body.sorting .search { opacity: .5; }
+    .dir > li.dragging { z-index: 5; pointer-events: none; opacity: .85; }
+    .dir > li.dragging .row { border-color: var(--tile); border-style: solid; box-shadow: 0 8px 0 var(--tile); }
+    .dir > li.target .row { background: var(--tile-soft); border-color: var(--tile); border-style: solid; }
+    .empty { padding: 28px 0; }
+    .empty p { margin: 0 0 12px; font-size: 15px; }
+    .empty button { font: inherit; font-weight: 700; font-size: 14px; color: var(--tile-ink); background: var(--tile); border: 0; border-radius: 6px; padding: 10px 18px; min-height: 44px; }
+    .empty button:hover { filter: brightness(1.08); }
+    .empty button:active { filter: brightness(.94); }
+
+    footer { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    @media (min-width: 560px) {
+      .dir { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .row { min-height: 112px; padding: 16px 18px; gap: 16px; }
+      .ico { flex-basis: 48px; width: 48px; height: 48px; }
+    }
+    @media (min-width: 1100px) {
+      body { font-size: 17px; }
+      .wrap { width: min(1000px, 80%); }
+    }
+    @media (max-width: 559px) {
+      /* Toolbar always gets its own full-width row and the reset button's slot is
+         always reserved (invisible until sorting mode), so nothing shifts or re-wraps. */
+      .tools { width: 100%; display: flex; flex-wrap: nowrap; gap: 8px; }
+      .uni { text-align: center; }
+      #sort { order: 1; }
+      #reset { order: 2; }
+      #theme { order: 3; }
+    }
+    /* Reset button fades in when reorder mode opens */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes fade-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+      #reset:not([hidden]) { animation: fade-in .25s ease; }
+    }
+
+    /* Smooth theme switch and reorder-mode change: colors cross-fade instead of snapping */
+    @media (prefers-reduced-motion: no-preference) {
+      body, .row, .theme, .search, .cb, .ico, .empty button, .top, footer,
+      .count, .uni, h1, .subtitle, h2 {
+        transition:
+          background-color .3s ease, color .3s ease,
+          border-color .3s ease, box-shadow .3s ease,
+          opacity .3s ease, fill .3s ease;
+      }
+      .row, .theme, .cb { transition:
+          background-color .3s ease, color .3s ease,
+          border-color .3s ease, box-shadow .3s ease,
+          opacity .3s ease, fill .3s ease,
+          transform .1s ease;
+      }
+      .ctl { transition: max-height .25s ease, opacity .25s ease, transform .25s ease; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <p class="uni">دانشگاه آزاد اسلامی، واحد اصفهان (خوراسگان)</p>
+      <div class="tools">
+        <button class="theme" id="reset" type="button" hidden aria-label="بازنشانی ترتیب" title="بازنشانی ترتیب"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+        <button class="theme" id="sort" type="button" aria-pressed="false" aria-label="مرتب‌سازی" title="مرتب‌سازی"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.5v15"/><path d="M4.5 8 8 4.5 11.5 8"/><path d="M16 19.5v-15"/><path d="M12.5 16 16 19.5 19.5 16"/></svg></button>
+        <button class="theme" id="theme" type="button" aria-label="حالت تیره" title="حالت تیرе"></button>
+      </div>
+    </div>
+
+    <h1>دسترسی سریع دانشگاهی</h1>
+    <p class="subtitle">همه سامانه‌ها و منابع موردنیاز دانشگاه، یک‌جا و در دسترس.</p>
+
+    <div class="find">
+      <div class="field">
+        <label class="sr" for="search">جست‌وجوی سامانه یا خدمت</label>
+        <input id="search" class="search" type="search" placeholder="جست‌وجوی سامانه یا خدمت..." autocomplete="off">
+      </div>
+    </div>
+    <p class="count" id="count" role="status" aria-live="polite"></p>
+
+    <section class="group" id="g-all" aria-labelledby="h-all">
+      <h2 id="h-all">همه سامانه‌ها</h2>
+      <ul class="dir">
+        <li><a class="row" href="https://student.meyar.iau.ir/" target="_blank" rel="noopener noreferrer" data-search="انتخاب واحد پرداخت شهریه امور دانشجویی معیار میار">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3z"/><path d="M5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z"/></svg></span>
+          <span class="txt"><span class="name">سامانه معیار</span><span class="desc">انتخاب واحد، پرداخت شهریه و خدمات دانشجویی</span>
+          <span class="host">student.meyar.iau.ir<span class="sr"> (در تب جدید باز می‌شود)</span></span></span>
+        </a></li>
+        <li><a class="row" href="https://samed.isfahan.iau.ir/login/index.php?loginredirect=1" target="_blank" rel="noopener noreferrer" data-search="سامد کلاس آنلاین آموزش مجازی">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false"><path fill-rule="evenodd" d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm5.5 1.8 5.5 2.7-5.5 2.7V7.8z"/></svg></span>
+          <span class="txt"><span class="name">سامانه سامد</span><span class="desc">ورود به کلاس‌های مجازی و آموزش آنلاین</span>
+          <span class="host">samed.isfahan.iau.ir<span class="sr"> (در تب جدید باز می‌شود)</span></span></span>
+        </a></li>
+        <li><a class="row" href="https://www.kateb.iau.ir/fa" target="_blank" rel="noopener noreferrer" data-search="کاتب دوره درسی ضبط شده آفلاین فیلم آموزشی">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2.5 6.2 6 3.8-6 3.8V8.2z"/></svg></span>
+          <span class="txt"><span class="name">سامانه کاتب</span><span class="desc">دوره‌های درسی ضبط‌شده و آفلاین</span>
+          <span class="host">kateb.iau.ir<span class="sr"> (در تب جدید باز می‌شود)</span></span></span>
+        </a></li>
+        <li><a class="row" href="https://app.daneshjouyar.iau.ir/" target="_blank" rel="noopener noreferrer" data-search="دانشجویار سلف غذا رزرو غذا تغذیه خوابگاه امور رفاهی">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.66 13 10.94 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></span>
+          <span class="txt"><span class="name">سامانه دانشجویار</span><span class="desc">امور سلف، رزرو غذا و خدمات خوابگاه</span>
+          <span class="host">app.daneshjouyar.iau.ir<span class="sr"> (در تب جدید باز می‌شود)</span></span></span>
+        </a></li>
+        <li><a class="row" href="https://isfahan.iau.ir/edu/fa/page/223" target="_blank" rel="noopener noreferrer" data-search="راهنمای مکان کلاس ها محل کلاس نقشه ساختمان">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
+          <span class="txt"><span class="name">راهنمای مکان کلاس‌ها</span><span class="desc">پیدا کردن محل برگزاری کلاس‌ها در دانشگاه</span>
+          <span class="host">isfahan.iau.ir<span class="sr"> (در تب جدید باز می‌شود)</span></span></span>
+        </a></li>
+        <li><a class="row" href="https://mail.iau.ac.ir" target="_blank" rel="noopener noreferrer" data-search="ایمیل دانشگاهی پست الکترونیکی">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M3.5 7.5 12 13.5l8.5-6" fill="none" stroke="var(--tile)" stroke-width="2"/></svg></span>
+          <span class="txt"><span class="name">ایمیل دانشگاهی</span><span class="desc">ورود به صندوق پست الکترونیکی دانشگاه</span>
+          <span class="host">mail.iau.ac.ir<span class="sr"> (در تب جدید باز می‌شود)</span></span></span>
+        </a></li>
+        <li><a class="row" href="https://tel.khuisf.ac.ir/" target="_blank" rel="noopener noreferrer" data-search="دفترچه تلفن شماره تماس تلفن کارکنان">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg></span>
+          <span class="txt"><span class="name">دفترچه تلفن دانشگاه</span><span class="desc">جست‌وجوی شماره تماس و اطلاعات ارتباطی</span>
+          <span class="host">tel.khuisf.ac.ir<span class="sr"> (در تب جدید باز می‌شود)</span></span></span>
+        </a></li>
+        <li><a class="row" href="https://isfahan.iau.ir/edu/fa/page/214/%D8%B3%D8%B1%D9%81%D8%B5-%D9%88-%DA%86%D8%A7%D8%B1%D8%AA-%D8%AA%D8%B1%D9%85%DB%8C%DA%A9-%D8%A8%D9%87-%D8%AA%D9%81%DA%A9%DB%8C%DA%A9-%D8%AF%D8%A7%D9%86%D8%B4%DA%A9%D8%AF%D9%87-%D9%87%D8%A7-%D9%88-%DA%AF%D8%B1%D9%88%D9%87-%D9%87%D8%A7%DB%8C-%D8%A2%D9%85%D9%88%D8%B2%D8%B4%DB%8C" target="_blank" rel="noopener noreferrer" data-search="چارت رشته ها سرفصل دروس چارت ترمیک برنامه درسی">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false"><path d="M11 5C9.3 3.9 7 3.5 4 3.5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1c3.5 0 5.5.4 7 1.5V5z"/><path d="M13 5c1.7-1.1 4-1.5 7-1.5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1c-3.5 0-5.5.4-7 1.5V5z"/></svg></span>
+          <span class="txt"><span class="name">چارت و سرفصل رشته‌ها</span><span class="desc">چارت ترمیک و سرفصل دروس به تفکیک رشته</span>
+          <span class="host">isfahan.iau.ir<span class="sr"> (در تب جدید باز می‌شود)</span></span></span>
+        </a></li>
+        <li><a class="row" href="https://csu.khuisf.ac.ir/" target="_blank" rel="noopener noreferrer" data-search="کارت دانشجویی دریافت کارت دانشجویی">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm2 1v12h14V6H5zm2 2h4v4H7V8zm6 0h4v1.8h-4V8zm0 3h4v1.8h-4V11zm-6 4h10v1.8H7V15z"/></svg></span>
+          <span class="txt"><span class="name">دریافت کارت دانشجویی</span><span class="desc">ورود به سامانه دریافت کارت دانشجویی</span>
+          <span class="host">csu.khuisf.ac.ir<span class="sr"> (در تب جدید باز می‌شود)</span></span></span>
+        </a></li>
+      </ul>
+    </section>
+
+    <div class="empty" id="empty" hidden>
+      <p>موردی با این عبارت پیدا نشد. عبارت کوتاه‌تری مثل «کلاس» یا «ایمیل» را امتحان کنید.</p>
+      <button type="button" id="clear">پاک کردن جست‌وجو</button>
+    </div>
+
+    <footer>
+      <span>پرتال شخصی دسترسی سریع</span>
+      <span>هر سامانه در تب جدید باز می‌شود.</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('theme');
+      var search = document.getElementById('search');
+      var count = document.getElementById('count');
+      var empty = document.getElementById('empty');
+      var items = Array.prototype.slice.call(document.querySelectorAll('[data-search]'));
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
+      var fa = function (n) { return n.toLocaleString('fa'); };
+
+      /* Theme: saved choice, else system setting. Storage can fail, so every access is guarded. */
+      var moonIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+      var sunIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3"/><path d="M12 19.5v3"/><path d="M1.5 12h3"/><path d="M19.5 12h3"/><path d="M4.6 4.6l2.1 2.1"/><path d="M17.3 17.3l2.1 2.1"/><path d="M4.6 19.4l2.1-2.1"/><path d="M17.3 6.7l2.1-2.1"/></g></svg>';
+      function applyTheme(t) {
+        root.setAttribute('data-theme', t);
+        themeBtn.innerHTML = t === 'dark' ? sunIcon : moonIcon;
+        themeBtn.setAttribute('aria-label', t === 'dark' ? 'تغییر به حالت روشن' : 'تغییر به حالت تیره');
+        themeBtn.title = themeBtn.getAttribute('aria-label');
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('uql-theme'); } catch (e) {}
+      var start = saved || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      applyTheme(start);
+      themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('uql-theme', next); } catch (e) {}
+      });
+
+      /* Search */
+      function norm(s) { return s.trim().toLocaleLowerCase('fa').replace(/ي/g, 'ی').replace(/ك/g, 'ک'); }
+      function update() {
+        var q = norm(search.value);
+        var shown = 0;
+        items.forEach(function (el) {
+          var hay = norm(el.textContent + ' ' + el.getAttribute('data-search'));
+          var ok = hay.indexOf(q) !== -1;
+          el.parentElement.tagName === 'LI' ? (el.parentElement.hidden = !ok) : (el.hidden = !ok);
+          if (ok) shown++;
+        });
+        groups.forEach(function (g) {
+          g.hidden = !g.querySelector('[data-search]:not([hidden])') || !!(g.querySelector('li') && !g.querySelector('li:not([hidden])'));
+        });
+        empty.hidden = shown > 0;
+        count.textContent = q ? (shown ? fa(shown) + ' مورد پیدا شد' : '') : fa(items.length) + ' سامانه';
+      }
+      search.addEventListener('input', update);
+      search.addEventListener('keydown', function (e) { if (e.key === 'Escape' && search.value) { search.value = ''; update(); } });
+      document.getElementById('clear').addEventListener('click', function () { search.value = ''; update(); search.focus(); });
+      /* Order: saved in localStorage as a list of links, like the theme. Arrows and drag work only in reorder mode. */
+      var list = document.querySelector('.dir');
+      var sortBtn = document.getElementById('sort');
+      var resetBtn = document.getElementById('reset');
+      var original = Array.prototype.slice.call(list.children);
+      var keyOf = function (li) { return li.querySelector('a').getAttribute('href'); };
+      function saveOrder() {
+        try { localStorage.setItem('uql-order', JSON.stringify(Array.prototype.map.call(list.children, keyOf))); } catch (e) {}
+      }
+      (function restoreOrder() {
+        var saved = null;
+        try { saved = JSON.parse(localStorage.getItem('uql-order')); } catch (e) {}
+        if (!Array.isArray(saved)) return;
+        var map = {};
+        original.forEach(function (li) { map[keyOf(li)] = li; });
+        saved.forEach(function (k) { if (map[k]) { list.appendChild(map[k]); delete map[k]; } });
+        original.forEach(function (li) { if (map[keyOf(li)]) list.appendChild(li); });
+      })();
+
+      /* FLIP animation: record card positions, run the reorder, then slide each
+         card smoothly from its old spot to its new one. */
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function withSlide(fn) {
+        var before = {};
+        if (!reduceMotion.matches) {
+          Array.prototype.forEach.call(list.children, function (li) {
+            var r = li.getBoundingClientRect();
+            before[keyOf(li)] = { x: r.left, y: r.top };
+          });
+        }
+        fn();
+        if (reduceMotion.matches) return;
+        Array.prototype.forEach.call(list.children, function (li) {
+          var b = before[keyOf(li)];
+          if (!b) return;
+          var r = li.getBoundingClientRect();
+          var dx = b.x - r.left, dy = b.y - r.top;
+          if (!dx && !dy) return;
+          li.style.transition = 'none';
+          li.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        });
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            Array.prototype.forEach.call(list.children, function (li) {
+              if (!li.style.transform) return;
+              li.style.transition = 'transform .28s cubic-bezier(.2,.7,.3,1)';
+              li.style.transform = '';
+              setTimeout(function () { li.style.transition = ''; }, 320);
+            });
+          });
+        });
+      }
+
+      function refreshControls() {
+        Array.prototype.forEach.call(list.children, function (li) {
+          li.querySelector('.prev').disabled = !li.previousElementSibling;
+          li.querySelector('.next').disabled = !li.nextElementSibling;
+        });
+      }
+      function moved(li, name, btn) {
+        saveOrder(); refreshControls();
+        var pos = Array.prototype.indexOf.call(list.children, li) + 1;
+        count.textContent = name + ' به جایگاه ' + fa(pos) + ' منتقل شد';
+        var other = btn.classList.contains('prev') ? '.next' : '.prev';
+        (btn.disabled ? li.querySelector(other) : btn).focus();
+      }
+      function mkBtn(cls, label, svg) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'cb ' + cls;
+        b.setAttribute('aria-label', label); b.title = label; b.innerHTML = svg;
+        return b;
+      }
+      var isWideLayout = window.matchMedia('(min-width: 560px)');
+      var chev = function (d) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+      function updateMoveButtons() {
+        var wide = isWideLayout.matches;
+        list.querySelectorAll('.prev').forEach(function (b) {
+          var li = b.closest('li');
+          var name = li.querySelector('.name').textContent;
+          b.innerHTML = chev(wide ? 'M9 6l6 6-6 6' : 'M6 15l6-6 6 6');
+          b.setAttribute('aria-label', wide ? 'انتقال ' + name + ' به جلوتر' : 'انتقال ' + name + ' به بالاتر');
+          b.title = b.getAttribute('aria-label');
+        });
+        list.querySelectorAll('.next').forEach(function (b) {
+          var li = b.closest('li');
+          var name = li.querySelector('.name').textContent;
+          b.innerHTML = chev(wide ? 'M15 6l-6 6 6 6' : 'M6 9l6 6 6-6');
+          b.setAttribute('aria-label', wide ? 'انتقال ' + name + ' به عقب‌تر' : 'انتقال ' + name + ' به پایین‌تر');
+          b.title = b.getAttribute('aria-label');
+        });
+      }
+      if (isWideLayout.addEventListener) isWideLayout.addEventListener('change', updateMoveButtons);
+      else if (isWideLayout.addListener) isWideLayout.addListener(updateMoveButtons);
+      var swapIcon = '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M14 5h3a3 3 0 0 1 3 3v2"/><path d="m17 8 3 3 3-3"/><path d="M10 19H7a3 3 0 0 1-3-3v-2"/><path d="m7 16-3-3-3 3"/></svg>';
+
+      original.forEach(function (li) {
+        var name = li.querySelector('.name').textContent;
+        var ctl = document.createElement('div'); ctl.className = 'ctl';
+        var prev = mkBtn('prev', 'انتقال ' + name + ' به جلوتر', chev('M9 6l6 6-6 6'));
+        var next = mkBtn('next', 'انتقال ' + name + ' به عقب‌تر', chev('M15 6l-6 6 6 6'));
+        var grip = mkBtn('grip', 'کشیدن ' + name + ' برای جابه‌جایی', swapIcon);
+        ctl.appendChild(prev); ctl.appendChild(next); ctl.appendChild(grip); li.appendChild(ctl);
+        prev.addEventListener('click', function () { var p = li.previousElementSibling; if (p) { withSlide(function () { list.insertBefore(li, p); }); moved(li, name, prev); } });
+        next.addEventListener('click', function () { var n = li.nextElementSibling; if (n) { withSlide(function () { list.insertBefore(n, li); }); moved(li, name, next); } });
+
+        /* Drag: the card follows the pointer, the card under it is highlighted, the move happens on release */
+        var sx = 0, sy = 0, sScroll = 0, target = null, active = false;
+        grip.addEventListener('pointerdown', function (e) {
+          if (e.button) return;
+          e.preventDefault();
+          active = true; sx = e.clientX; sy = e.clientY; sScroll = window.scrollY;
+          li.classList.add('dragging'); grip.setPointerCapture(e.pointerId);
+        });
+        grip.addEventListener('pointermove', function (e) {
+          if (!active) return;
+          if (e.clientY < 70) window.scrollBy(0, -14); else if (e.clientY > window.innerHeight - 70) window.scrollBy(0, 14);
+          li.style.transform = 'translate(' + (e.clientX - sx) + 'px,' + (e.clientY - sy + window.scrollY - sScroll) + 'px)';
+          var el = document.elementFromPoint(e.clientX, e.clientY);
+          var t = el && el.closest('.dir > li');
+          if (target && target !== t) target.classList.remove('target');
+          target = t && t !== li ? t : null;
+          if (target) target.classList.add('target');
+        });
+        function drop() {
+          if (!active) return;
+          active = false;
+          li.classList.remove('dragging'); li.style.transform = '';
+          if (target) {
+            target.classList.remove('target');
+            /* Swap the dragged item with the item it was dropped on, sliding both into place. */
+            var swappedTarget = target;
+            withSlide(function () {
+              var placeholder = document.createElement('li');
+              list.insertBefore(placeholder, li);
+              list.insertBefore(li, target);
+              list.insertBefore(target, placeholder);
+              placeholder.remove();
+            });
+            target = null;
+            saveOrder(); refreshControls();
+            count.textContent = name + ' با ' + swappedTarget.querySelector('.name').textContent + ' جابه‌جا شد؛ جایگاه ' + fa(Array.prototype.indexOf.call(list.children, li) + 1);
+          }
+        }
+        grip.addEventListener('pointerup', drop);
+        grip.addEventListener('pointercancel', drop);
+      });
+
+      updateMoveButtons();
+
+      function setSort(on) {
+        document.body.classList.toggle('sorting', on);
+        sortBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        sortBtn.setAttribute('aria-label', on ? 'پایان مرتب‌سازی' : 'مرتب‌سازی');
+        sortBtn.title = sortBtn.getAttribute('aria-label');
+        resetBtn.hidden = !on;
+        Array.prototype.forEach.call(list.querySelectorAll('a'), function (a) { if (on) a.setAttribute('tabindex', '-1'); else a.removeAttribute('tabindex'); });
+        if (on) {
+          search.value = ''; update(); search.disabled = true; refreshControls();
+          count.textContent = 'با پیکان‌ها جابه‌جا کنید یا نشانهٔ کنار کارت را بکشید؛ ذخیرهٔ خودکار';
+        } else {
+          search.disabled = false; update();
+        }
+      }
+      sortBtn.addEventListener('click', function () { setSort(!document.body.classList.contains('sorting')); });
+      resetBtn.addEventListener('click', function () {
+        withSlide(function () { original.forEach(function (li) { list.appendChild(li); }); });
+        try { localStorage.removeItem('uql-order'); } catch (e) {}
+        refreshControls(); count.textContent = 'ترتیب به حالت اولیه برگشت';
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>
