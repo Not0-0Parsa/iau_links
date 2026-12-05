@@ -35,6 +35,7 @@
       --tile-soft: #dce6f6;
       --hover: #e2eaf7;
       --focus: #b87400;
+      --danger: #b3261e;
       --title: "B Titr", "BTitr", "B Titr Bold", Tahoma, sans-serif;
       --body: "B Nazanin", "BNazanin", "B Nazanin Bold", "Times New Roman", serif;
     }
@@ -50,6 +51,7 @@
       --tile-soft: #162a4a;
       --hover: #1a2d4d;
       --focus: #f0b84a;
+      --danger: #ef8a7d;
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -135,6 +137,9 @@
     .cb:active { transform: translateY(2px); }
     .cb:disabled { opacity: .4; cursor: not-allowed; background: var(--card); border-color: var(--line); transform: none; }
     .cb svg { pointer-events: none; }
+    /* Delete control: only on user-added cards, inside the reorder toolbar; armed state flashes red */
+    .cb.arm { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .cb.arm:hover { background: var(--danger); border-color: var(--danger); }
     .grip { margin-inline-start: auto; width: 56px; cursor: grab; touch-action: none; user-select: none; }
     body.sorting .row { pointer-events: none; border-style: dashed; box-shadow: none; }
     body.sorting .row:hover,
@@ -148,6 +153,34 @@
     .empty button { font: inherit; font-weight: 700; font-size: 14px; color: var(--tile-ink); background: var(--tile); border: 0; border-radius: 6px; padding: 10px 18px; min-height: 44px; }
     .empty button:hover { filter: brightness(1.08); }
     .empty button:active { filter: brightness(.94); }
+
+    /* "Add link" dialog: same card language as the rest of the page */
+    .add-dialog {
+      border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 6px 0 var(--ink);
+      background: var(--card); color: var(--ink); padding: 0;
+      width: min(460px, calc(100% - 32px));
+    }
+    .add-dialog::backdrop { background: rgba(15, 28, 51, .45); }
+    .add-dialog form { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+    .add-dialog h2 { color: var(--ink); font-size: 18px; margin: 0 0 4px; }
+    .add-dialog label { font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .add-dialog input {
+      font: inherit; font-weight: 700; font-size: 15px; color: var(--ink);
+      background: transparent; border: 2px solid var(--ink); border-radius: 6px;
+      padding: 10px 14px; min-height: 44px; width: 100%;
+    }
+    .add-dialog input::placeholder { color: var(--muted); opacity: 1; }
+    .add-dialog .dlg-err { margin: 0; font-size: 13px; color: var(--danger); font-weight: 700; }
+    .dlg-btns { display: flex; gap: 8px; margin-top: 4px; }
+    .dlg-primary, .dlg-cancel {
+      font: inherit; font-weight: 700; font-size: 15px; min-height: 44px;
+      border-radius: 6px; padding: 10px 20px; cursor: pointer;
+    }
+    .dlg-primary { color: var(--tile-ink); background: var(--tile); border: 0; }
+    .dlg-primary:hover { filter: brightness(1.08); }
+    .dlg-primary:active { filter: brightness(.94); }
+    .dlg-cancel { color: var(--ink); background: var(--card); border: 2px solid var(--ink); }
+    .dlg-cancel:hover { background: var(--hover); border-color: var(--tile); }
 
     footer { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
@@ -165,9 +198,12 @@
          always reserved (invisible until sorting mode), so nothing shifts or re-wraps. */
       .tools { width: 100%; display: flex; flex-wrap: nowrap; gap: 8px; }
       .uni { text-align: center; width: 100%; }
+      /* Mobile: reorder and + sit together at the right edge, + to the left of it,
+         theme alone at the far left; the reset button's invisible slot stays between. */
       #sort { order: 1; }
-      #reset { order: 2; }
-      #theme { order: 3; }
+      #add { order: 2; }
+      #reset { order: 3; }
+      #theme { order: 4; }
     }
     /* Reset button fades in when reorder mode opens */
     @media (prefers-reduced-motion: no-preference) {
@@ -200,6 +236,7 @@
       <p class="uni">دانشگاه آزاد اسلامی، واحد اصفهان (خوراسگان)</p>
       <div class="tools">
         <button class="theme" id="reset" type="button" hidden aria-label="بازنشانی ترتیب" title="بازنشانی ترتیب"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+        <button class="theme" id="add" type="button" aria-label="افزودن دکمه" title="افزودن دکمه"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
         <button class="theme" id="sort" type="button" aria-pressed="false" aria-label="مرتب‌سازی" title="مرتب‌سازی"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.5v15"/><path d="M4.5 8 8 4.5 11.5 8"/><path d="M16 19.5v-15"/><path d="M12.5 16 16 19.5 19.5 16"/></svg></button>
         <button class="theme" id="theme" type="button" aria-label="حالت تیره" title="حالت تیرе"></button>
       </div>
@@ -212,6 +249,8 @@
         <input id="search" class="search" type="search" placeholder="جست‌وجوی سامانه یا خدمت..." autocomplete="off">
       </div>
     </div>
+
+    <p class="count" id="count" aria-live="polite"></p>
 
     <section class="group" id="g-all" aria-labelledby="h-all">
 
@@ -269,6 +308,26 @@
       <button type="button" id="clear">پاک کردن جست‌وجو</button>
     </div>
 
+    <dialog class="add-dialog" id="add-dialog" aria-labelledby="add-title">
+      <form id="add-form" novalidate>
+        <h2 id="add-title">افزودن دکمهٔ جدید</h2>
+        <label>نام سامانه یا لینک
+          <input id="add-name" type="text" required maxlength="60" placeholder="مثلاً سامانه آموزش">
+        </label>
+        <label>نشانی (لینک)
+          <input id="add-url" type="url" required dir="ltr" placeholder="https://example.ir">
+        </label>
+        <label>توضیح کوتاه (اختیاری)
+          <input id="add-desc" type="text" maxlength="80" placeholder="مثلاً ثبت‌نام و انتخاب واحد">
+        </label>
+        <p class="dlg-err" id="add-err" hidden></p>
+        <div class="dlg-btns">
+          <button type="submit" class="dlg-primary">افزودن</button>
+          <button type="button" class="dlg-cancel" id="add-cancel">انصراف</button>
+        </div>
+      </form>
+    </dialog>
+
   </main>
 
   <script>
@@ -280,6 +339,7 @@
       var empty = document.getElementById('empty');
       var items = Array.prototype.slice.call(document.querySelectorAll('[data-search]'));
       var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
+      function rescan() { items = Array.prototype.slice.call(document.querySelectorAll('[data-search]')); }
       var fa = function (n) { return n.toLocaleString('fa'); };
 
       /* Theme: saved choice, else system setting. Storage can fail, so every access is guarded. */
@@ -304,6 +364,7 @@
       /* Search */
       function norm(s) { return s.trim().toLocaleLowerCase('fa').replace(/ي/g, 'ی').replace(/ك/g, 'ک'); }
       function update() {
+        rescan();
         var q = norm(search.value);
         var shown = 0;
         items.forEach(function (el) {
@@ -327,17 +388,41 @@
       var resetBtn = document.getElementById('reset');
       var original = Array.prototype.slice.call(list.children);
       var keyOf = function (li) { return li.querySelector('a').getAttribute('href'); };
+
+      /* Default icon for user-added cards, and the delete icon shown in reorder mode.
+         Declared before restoreOrder, which builds cards as the page loads. */
+      var linkIcon = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+      var trashIcon = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+
+      /* User-added cards are stored in localStorage too, as records {u,n,d,s}
+         (url, name, description, search text) and rebuilt on every load. */
+      var CKEY = 'uql-custom';
+      function readCustom() {
+        try { var v = JSON.parse(localStorage.getItem(CKEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+      }
+      function writeCustom(a) { try { localStorage.setItem(CKEY, JSON.stringify(a)); } catch (e) {} }
+      function saveCustom() {
+        writeCustom(Array.prototype.map.call(list.querySelectorAll('li[data-custom]'), function (li) {
+          return { u: li.querySelector('a').getAttribute('href'),
+                   n: li.querySelector('.name').textContent,
+                   d: li.querySelector('.desc').textContent,
+                   s: li.querySelector('a').getAttribute('data-search') };
+        }));
+      }
       function saveOrder() {
         try { localStorage.setItem('uql-order', JSON.stringify(Array.prototype.map.call(list.children, keyOf))); } catch (e) {}
+        saveCustom();
       }
       (function restoreOrder() {
+        /* Rebuild the user's cards first, so they take part in the saved order like the built-ins. */
+        readCustom().forEach(function (r) { if (r && r.u && r.n) list.appendChild(buildCard(r)); });
         var saved = null;
         try { saved = JSON.parse(localStorage.getItem('uql-order')); } catch (e) {}
         if (!Array.isArray(saved)) return;
         var map = {};
-        original.forEach(function (li) { map[keyOf(li)] = li; });
+        Array.prototype.forEach.call(list.children, function (li) { map[keyOf(li)] = li; });
         saved.forEach(function (k) { if (map[k]) { list.appendChild(map[k]); delete map[k]; } });
-        original.forEach(function (li) { if (map[keyOf(li)]) list.appendChild(li); });
+        Array.prototype.forEach.call(list.children, function (li) { if (map[keyOf(li)]) list.appendChild(li); });
       })();
 
       /* FLIP animation: record card positions, run the reorder, then slide each
@@ -416,7 +501,31 @@
       else if (isWideLayout.addListener) isWideLayout.addListener(updateMoveButtons);
       var swapIcon = '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M14 5h3a3 3 0 0 1 3 3v2"/><path d="m17 8 3 3 3-3"/><path d="M10 19H7a3 3 0 0 1-3-3v-2"/><path d="m7 16-3-3-3 3"/></svg>';
 
-      original.forEach(function (li) {
+      /* Build a card exactly like the built-in ones, but marked data-custom so it
+         can be deleted and is stored/restored from localStorage. Input goes in
+         via textContent / attributes, never innerHTML, so nothing is injected. */
+      function buildCard(r) {
+        var h = '';
+        try { h = new URL(r.u).hostname; } catch (e) { h = String(r.u).replace(/^https?:\/\//i, '').split('/')[0]; }
+        var li = document.createElement('li');
+        li.setAttribute('data-custom', '');
+        var a = document.createElement('a');
+        a.className = 'row'; a.href = r.u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.setAttribute('data-search', r.s || (r.n + ' ' + (r.d || '') + ' ' + h));
+        var ico = document.createElement('span'); ico.className = 'ico'; ico.setAttribute('aria-hidden', 'true'); ico.innerHTML = linkIcon;
+        var txt = document.createElement('span'); txt.className = 'txt';
+        var nm = document.createElement('span'); nm.className = 'name'; nm.textContent = r.n;
+        var ds = document.createElement('span'); ds.className = 'desc'; ds.textContent = r.d || '';
+        var hostSpan = document.createElement('span'); hostSpan.className = 'host'; hostSpan.textContent = h;
+        var sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = ' (در تب جدید باز می‌شود)';
+        hostSpan.appendChild(sr);
+        txt.appendChild(nm); txt.appendChild(ds); txt.appendChild(hostSpan);
+        a.appendChild(ico); a.appendChild(txt);
+        li.appendChild(a);
+        return li;
+      }
+
+      function attachControls(li, isCustom) {
         var name = li.querySelector('.name').textContent;
         var ctl = document.createElement('div'); ctl.className = 'ctl';
         var prev = mkBtn('prev', 'انتقال ' + name + ' به جلوتر', chev('M9 6l6 6-6 6'));
@@ -466,7 +575,28 @@
         }
         grip.addEventListener('pointerup', drop);
         grip.addEventListener('pointercancel', drop);
-      });
+
+        /* User-added cards also get a delete control: two clicks inside 3s to confirm */
+        if (isCustom) {
+          var del = mkBtn('del', 'حذف ' + name, trashIcon);
+          ctl.appendChild(del);
+          var armed = false, armT = null;
+          del.addEventListener('click', function () {
+            if (!armed) {
+              armed = true; del.classList.add('arm');
+              count.textContent = 'برای حذف «' + name + '» دوباره کلیک کنید';
+              armT = setTimeout(function () { armed = false; del.classList.remove('arm'); }, 3000);
+              return;
+            }
+            clearTimeout(armT);
+            withSlide(function () { li.remove(); });
+            rescan(); update(); saveOrder(); refreshControls();
+            count.textContent = name + ' حذف شد';
+          });
+        }
+      }
+      original.forEach(function (li) { attachControls(li, false); });
+      Array.prototype.forEach.call(list.querySelectorAll('li[data-custom]'), function (li) { attachControls(li, true); });
 
       updateMoveButtons();
 
@@ -486,9 +616,57 @@
       }
       sortBtn.addEventListener('click', function () { setSort(!document.body.classList.contains('sorting')); });
       resetBtn.addEventListener('click', function () {
-        withSlide(function () { original.forEach(function (li) { list.appendChild(li); }); });
+        withSlide(function () {
+          original.forEach(function (li) { list.appendChild(li); });
+          Array.prototype.forEach.call(list.querySelectorAll('li[data-custom]'), function (li) { list.appendChild(li); });
+        });
         try { localStorage.removeItem('uql-order'); } catch (e) {}
+        saveCustom();
         refreshControls(); count.textContent = 'ترتیب به حالت اولیه برگشت';
+      });
+
+      /* "+": add a user button. Validated, built like the built-in cards, saved instantly. */
+      var addBtn = document.getElementById('add');
+      var dlg = document.getElementById('add-dialog');
+      var form = document.getElementById('add-form');
+      var fName = document.getElementById('add-name');
+      var fUrl = document.getElementById('add-url');
+      var fDesc = document.getElementById('add-desc');
+      var fErr = document.getElementById('add-err');
+      addBtn.addEventListener('click', function () {
+        form.reset(); fErr.hidden = true;
+        dlg.showModal();
+        fName.focus();
+      });
+      document.getElementById('add-cancel').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var n = fName.value.trim();
+        var u = fUrl.value.trim();
+        var d = fDesc.value.trim();
+        if (!n || !u) {
+          fErr.textContent = 'نام و نشانی لینک را بنویسید.'; fErr.hidden = false; return;
+        }
+        if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+        try {
+          if (/\s/.test(u)) throw 0;
+          var pu = new URL(u);
+          if (pu.protocol !== 'http:' && pu.protocol !== 'https:') throw 0;
+          if (!pu.hostname || pu.hostname.indexOf('.') === -1) throw 0;
+          u = pu.href;
+        } catch (err) {
+          fErr.textContent = 'نشانی واردشده معتبر نیست؛ مثلاً https://example.ir بنویسید.'; fErr.hidden = false; return;
+        }
+        var host = '';
+        try { host = new URL(u).hostname; } catch (err) {}
+        var li = buildCard({ u: u, n: n, d: d, s: n + ' ' + d + ' ' + host });
+        list.appendChild(li);
+        attachControls(li, true);
+        updateMoveButtons();
+        rescan(); update(); saveOrder();
+        dlg.close();
+        count.textContent = '«' + n + '» اضافه شد؛ با «مرتب‌سازی» جابه‌جا یا حذفش کنید';
       });
 
       update();
