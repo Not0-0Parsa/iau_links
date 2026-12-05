@@ -118,6 +118,9 @@
     /* Reset button's slot is always reserved (invisible until sorting mode), so
        nothing ever shifts when it appears — desktop and mobile alike. */
     #reset[hidden] { display: inline-grid !important; visibility: hidden; }
+    /* While sorting, the + button steps aside and reset takes its spot right
+       next to the reorder button (its reserved slot is exactly that spot). */
+    body.sorting #add { display: none; }
     .theme[aria-pressed="true"] { background: var(--tile); color: var(--tile-ink); border-color: var(--tile); }
 
     /* Reorder mode: controls slide/fade in under each button, links stop opening */
