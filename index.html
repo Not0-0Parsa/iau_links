@@ -7,7 +7,6 @@
   <title>دسترسی سریع | دانشگاه آزاد اصفهان</title>
   
   <style>
-    /* Direction: IAU blue on cool paper. One accent (amber), used only on focus. */
     @font-face {
   font-family: 'B Titr';
   src: url('./fonts/B Titr.woff2') format('woff2');
@@ -96,7 +95,6 @@
 
     .host { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, "SF Mono", Consolas, monospace; text-align: right; }
 
-    /* One group: every link is the same bordered button, in a grid that adapts to the width */
     .dir { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
     .row {
       display: flex; align-items: flex-start; gap: 14px;
@@ -113,17 +111,11 @@
     .row .host { font-size: 11px; color: var(--muted); align-self: flex-start; overflow-wrap: anywhere; }
 
     .tools { display: flex; flex-wrap: wrap; gap: 8px; }
-    /* Theme toggle sits on its own at the far end; reorganize + reset grouped */
     #theme { margin-inline-start: auto; }
-    /* Reset button's slot is always reserved (invisible until sorting mode), so
-       nothing ever shifts when it appears — desktop and mobile alike. */
     #reset[hidden] { display: inline-grid !important; visibility: hidden; }
-    /* While sorting, the + button steps aside and reset takes its spot right
-       next to the reorder button (its reserved slot is exactly that spot). */
     body.sorting #add { display: none; }
     .theme[aria-pressed="true"] { background: var(--tile); color: var(--tile-ink); border-color: var(--tile); }
 
-    /* Reorder mode: controls slide/fade in under each button, links stop opening */
     .dir > li { display: flex; flex-direction: column; gap: 8px; position: relative; }
     .ctl {
       display: flex; align-items: center; gap: 8px;
@@ -140,12 +132,9 @@
     .cb:active { transform: translateY(2px); }
     .cb:disabled { opacity: .4; cursor: not-allowed; background: var(--card); border-color: var(--line); transform: none; }
     .cb svg { pointer-events: none; }
-    /* Delete control: only on user-added cards, inside the reorder toolbar; armed state flashes red */
     .cb.arm { background: var(--danger); border-color: var(--danger); color: #fff; }
     .cb.arm:hover { background: var(--danger); border-color: var(--danger); }
     .grip { margin-inline-start: auto; width: 56px; cursor: grab; touch-action: none; user-select: none; }
-    /* On user-added cards the delete button takes the far-end slot and the grip
-       comes out of it, so the pair sits together reading [swap, delete]. */
     li[data-custom] .grip { margin-inline-start: 0; }
     li[data-custom] .cb.del { margin-inline-start: auto; }
     body.sorting .row { pointer-events: none; border-style: dashed; box-shadow: none; }
@@ -161,7 +150,6 @@
     .empty button:hover { filter: brightness(1.08); }
     .empty button:active { filter: brightness(.94); }
 
-    /* "Add link" dialog: same card language as the rest of the page */
     .add-dialog {
       border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 6px 0 var(--ink);
       background: var(--card); color: var(--ink); padding: 0;
@@ -175,11 +163,10 @@
       font: inherit; font-weight: 700; font-size: 15px; color: var(--ink);
       background: transparent; border: 2px solid var(--ink); border-radius: 6px;
       padding: 0 14px; height: 44px; width: 100%;
-      line-height: 40px; /* fixed line box centers the typed text vertically */
+      line-height: 40px; 
     }
     .add-dialog input::placeholder { color: var(--muted); opacity: 1; }
-    /* The URL field holds Latin text: a font whose Latin glyphs sit centered,
-       instead of B Nazanin's high-riding Latin fallback */
+
     .add-dialog #add-url { font-family: Tahoma, "B Nazanin", "Times New Roman", sans-serif; }
     .add-dialog .dlg-err { margin: 0; font-size: 13px; color: var(--danger); font-weight: 700; }
     .dlg-btns { display: flex; gap: 8px; margin-top: 4px; }
@@ -205,24 +192,19 @@
       .wrap { width: min(1000px, 80%); }
     }
     @media (max-width: 559px) {
-      /* Toolbar always gets its own full-width row and the reset button's slot is
-         always reserved (invisible until sorting mode), so nothing shifts or re-wraps. */
+
       .tools { width: 100%; display: flex; flex-wrap: nowrap; gap: 8px; }
       .uni { text-align: center; width: 100%; }
-      /* Mobile: reorder and + sit together at the right edge, + to the left of it,
-         theme alone at the far left; the reset button's invisible slot stays between. */
       #sort { order: 1; }
       #add { order: 2; }
       #reset { order: 3; }
       #theme { order: 4; }
     }
-    /* Reset button fades in when reorder mode opens */
     @media (prefers-reduced-motion: no-preference) {
       @keyframes fade-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
       #reset:not([hidden]) { animation: fade-in .25s ease; }
     }
 
-    /* Smooth theme switch and reorder-mode change: colors cross-fade instead of snapping */
     @media (prefers-reduced-motion: no-preference) {
       body, .row, .theme, .search, .cb, .ico, .empty button, .top, footer,
       .count, .uni, h1, .subtitle, h2 {
@@ -266,7 +248,7 @@
     <section class="group" id="g-all" aria-labelledby="h-all">
 
       <ul class="dir">
-        <li><a class="row" href="https://student.meyar.iau.ir/" target="_blank" rel="noopener noreferrer" data-search="انتخاب واحد پرداخت شهریه امور دانشجویی معیار میار">
+        <li><a class="row" href="https://student.meyar.iau.ir/" target="_blank" rel="noopener noreferrer" data-search="انتخاب واحد پرداخت شهریه امور دانشجویی معیار">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3z"/><path d="M5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z"/></svg></span>
           <span class="txt"><span class="name">سامانه معیار</span><span class="desc">انتخاب واحد، پرداخت شهریه و خدمات دانشجویی</span>
           <span class="host">student.meyar.iau.ir<span class="sr"> (در تب جدید باز می‌شود)</span></span></span>
@@ -276,12 +258,11 @@
           <span class="txt"><span class="name">سامانه سامد</span><span class="desc">ورود به کلاس‌های مجازی و آموزش آنلاین</span>
           <span class="host">samed.isfahan.iau.ir<span class="sr"> (در تب جدید باز می‌شود)</span></span></span>
         </a></li>
-        <li><a class="row" href="eitaa.com/iaukhorasgan" target="_blank" rel="noopener noreferrer" data-search="کارت دانشجویی دریافت کارت دانشجویی">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm2 1v12h14V6H5zm2 2h4v4H7V8zm6 0h4v1.8h-4V8zm0 3h4v1.8h-4V11zm-6 4h10v1.8H7V15z"/></svg></span>
+        <li><a class="row" href="https://eitaa.com/iaukhorasgan" target="_blank" rel="noopener noreferrer" data-search="کانال اطلاع رسانی دانشگاه ایتا اخبار اطلاعیه رسمی">
+          <span class="ico" aria-hidden="true"><svg viewBox="5.312 -.192 501.099 512.323"width="24"height="24"fill="currentColor"xmlns="http://www.w3.org/2000/svg"focusable="false"><path d="m127.317 510.763a141.312 141.312 0 0 1-49.749-17.707c-34.56-19.819-60.352-55.317-68.629-94.421-3.221-15.296-3.627-34.624-3.2-153.749.405-128.193.106-121.579 6.208-142.699 3.029-10.517 11.456-28.587 17.557-37.696 22.507-33.494 55.616-54.998 96.64-62.784 8.192-1.557 20.053-1.707 129.195-1.707 133.355 0 128.96-.192 150.741 6.699a145.216 145.216 0 0 1 92.032 89.259c7.04 19.989 7.381 23.189 7.872 75.84l.427 47.573-8.341 5.717c-11.904 8.128-27.52 22.613-49.408 45.867-25.216 26.795-50.688 51.627-63.616 62.016-27.925 22.421-53.504 35.221-79.488 39.765-13.525 2.347-35.883 1.429-49.109-2.027-11.797-3.072-11.029-3.584-15.488 9.899a135.573 135.573 0 0 0-6.784 32.981l-.661 8.683-3.115-.64c-25.92-5.141-51.605-27.413-61.525-53.333a76.437 76.437 0 0 1-5.547-26.005l-.341-7.253-6.592-6.059c-13.739-12.587-22.677-27.989-25.493-43.968-4.523-25.451 7.253-54.229 32.811-80.128 26.965-27.371 66.709-48.853 105.664-57.173 14.037-2.987 38.784-3.776 51.264-1.6 24.277 4.224 44.096 16.491 56.427 34.965 3.883 5.781 4.16 6.613 3.776 11.84a17.323 17.323 0 0 1-3.904 10.517c-9.92 13.888-39.424 28.757-71.168 35.84-56 12.48-91.605-3.029-86.037-37.525.555-3.477.853-6.485.661-6.677-.683-.683-6.251 2.219-12.267 6.4-10.219 7.125-19.264 20.992-22.4 34.283-.768 3.328-1.067 8.661-.725 13.867.427 7.061 1.131 9.685 4.096 15.701 1.963 3.968 5.867 9.6 8.704 12.565l5.12 5.355-2.048 2.603a103.36 103.36 0 0 0-14.443 25.963 77.547 77.547 0 0 0-2.24 38.72c2.197 9.835 8.981 23.36 15.765 31.317 5.163 6.08 17.003 16.299 18.901 16.299.512 0 .939-1.024.939-2.261.021-4.907 3.925-20.757 6.955-28.309 9.024-22.571 28.821-41.813 60.16-58.453 5.227-2.773 20.309-10.027 33.536-16.149 29.013-13.44 44.864-21.653 53.568-27.84 25.088-17.771 40.597-44.053 45.653-77.333 1.835-12.16 1.835-34.859 0-47.083-7.851-52.011-46.827-87.381-102.784-93.227-62.4-6.549-141.824 41.664-190.763 115.776-23.808 36.053-39.893 76.053-46.656 116.117-2.624 15.531-3.605 44.373-1.984 58.667 4.117 36.352 17.536 65.664 40.597 88.661a139.328 139.328 0 0 0 39.893 28.011c50.517 24.107 106.453 24.64 155.627 1.515 21.248-10.005 42.112-25.515 64.491-48 21.76-21.867 36.48-40.107 76.629-95.104 22.187-30.357 39.765-50.517 48.469-55.573l3.2-1.835-.405 65.941c-.384 63.851-.469 66.283-2.624 75.968-12.8 57.131-54.187 98.901-110.827 111.829l-9.984 2.283-123.2.213c-100.992.171-124.8-.043-132.053-1.195z"/></svg></span>
           <span class="txt"><span class="name">کانال دانشگاه در ایتا</span><span class="desc">اطلاع رسانی‌های رسمی</span>
           <span class="host">eitaa.com/iaukhorasgan<span class="sr"> (در تب جدید باز می‌شود)</span></span></span>
         </a></li>
-        
         <li><a class="row" href="https://app.daneshjouyar.iau.ir/" target="_blank" rel="noopener noreferrer" data-search="دانشجویار سلف غذا رزرو غذا تغذیه خوابگاه امور رفاهی">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.66 13 10.94 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></span>
           <span class="txt"><span class="name">سامانه دانشجویار</span><span class="desc">امور سلف، رزرو غذا و خدمات خوابگاه</span>
@@ -359,7 +340,6 @@
       function rescan() { items = Array.prototype.slice.call(document.querySelectorAll('[data-search]')); }
       var fa = function (n) { return n.toLocaleString('fa'); };
 
-      /* Theme: saved choice, else system setting. Storage can fail, so every access is guarded. */
       var moonIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
       var sunIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3"/><path d="M12 19.5v3"/><path d="M1.5 12h3"/><path d="M19.5 12h3"/><path d="M4.6 4.6l2.1 2.1"/><path d="M17.3 17.3l2.1 2.1"/><path d="M4.6 19.4l2.1-2.1"/><path d="M17.3 6.7l2.1-2.1"/></g></svg>';
       function applyTheme(t) {
@@ -378,7 +358,6 @@
         try { localStorage.setItem('uql-theme', next); } catch (e) {}
       });
 
-      /* Search */
       function norm(s) { return s.trim().toLocaleLowerCase('fa').replace(/ي/g, 'ی').replace(/ك/g, 'ک'); }
       function update() {
         rescan();
@@ -394,31 +373,25 @@
           g.hidden = !g.querySelector('[data-search]:not([hidden])') || !!(g.querySelector('li') && !g.querySelector('li:not([hidden])'));
         });
         empty.hidden = shown > 0;
-        /* No visible count line: results are announced to screen readers only */
         count.textContent = q && shown ? fa(shown) + ' مورد پیدا شد' : '';
       }
       search.addEventListener('input', update);
       search.addEventListener('keydown', function (e) { if (e.key === 'Escape' && search.value) { search.value = ''; update(); } });
       document.getElementById('clear').addEventListener('click', function () { search.value = ''; update(); search.focus(); });
-      /* Order: saved in localStorage as a list of links, like the theme. Arrows and drag work only in reorder mode. */
       var list = document.querySelector('.dir');
       var sortBtn = document.getElementById('sort');
       var resetBtn = document.getElementById('reset');
       var original = Array.prototype.slice.call(list.children);
       var keyOf = function (li) { return li.querySelector('a').getAttribute('href'); };
 
-      /* Default icon for user-added cards, and the delete icon shown in reorder mode.
-         Declared before restoreOrder, which builds cards as the page loads. */
       var linkIcon = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
       var trashIcon = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
 
-      /* Every delete button registers a disarm here, so leaving reorder mode
-         always resets the two-click confirmation state. */
+
       var delDisarms = [];
       function disarmDels() { delDisarms.forEach(function (f) { f(); }); }
 
-      /* User-added cards are stored in localStorage too, as records {u,n,d,s}
-         (url, name, description, search text) and rebuilt on every load. */
+
       var CKEY = 'uql-custom';
       function readCustom() {
         try { var v = JSON.parse(localStorage.getItem(CKEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; }
@@ -437,7 +410,6 @@
         saveCustom();
       }
       (function restoreOrder() {
-        /* Rebuild the user's cards first, so they take part in the saved order like the built-ins. */
         readCustom().forEach(function (r) { if (r && r.u && r.n) list.appendChild(buildCard(r)); });
         var saved = null;
         try { saved = JSON.parse(localStorage.getItem('uql-order')); } catch (e) {}
@@ -448,8 +420,6 @@
         Array.prototype.forEach.call(list.children, function (li) { if (map[keyOf(li)]) list.appendChild(li); });
       })();
 
-      /* FLIP animation: record card positions, run the reorder, then slide each
-         card smoothly from its old spot to its new one. */
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       function withSlide(fn) {
         var before = {};
@@ -524,9 +494,7 @@
       else if (isWideLayout.addListener) isWideLayout.addListener(updateMoveButtons);
       var swapIcon = '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M14 5h3a3 3 0 0 1 3 3v2"/><path d="m17 8 3 3 3-3"/><path d="M10 19H7a3 3 0 0 1-3-3v-2"/><path d="m7 16-3-3-3 3"/></svg>';
 
-      /* Build a card exactly like the built-in ones, but marked data-custom so it
-         can be deleted and is stored/restored from localStorage. Input goes in
-         via textContent / attributes, never innerHTML, so nothing is injected. */
+
       function buildCard(r) {
         var h = '';
         try { h = new URL(r.u).hostname; } catch (e) { h = String(r.u).replace(/^https?:\/\//i, '').split('/')[0]; }
@@ -558,7 +526,6 @@
         prev.addEventListener('click', function () { var p = li.previousElementSibling; if (p) { withSlide(function () { list.insertBefore(li, p); }); moved(li, name, prev); } });
         next.addEventListener('click', function () { var n = li.nextElementSibling; if (n) { withSlide(function () { list.insertBefore(n, li); }); moved(li, name, next); } });
 
-        /* Drag: the card follows the pointer, the card under it is highlighted, the move happens on release */
         var sx = 0, sy = 0, sScroll = 0, target = null, active = false;
         grip.addEventListener('pointerdown', function (e) {
           if (e.button) return;
@@ -582,7 +549,6 @@
           li.classList.remove('dragging'); li.style.transform = '';
           if (target) {
             target.classList.remove('target');
-            /* Swap the dragged item with the item it was dropped on, sliding both into place. */
             var swappedTarget = target;
             withSlide(function () {
               var placeholder = document.createElement('li');
@@ -599,10 +565,8 @@
         grip.addEventListener('pointerup', drop);
         grip.addEventListener('pointercancel', drop);
 
-        /* User-added cards also get a delete control: two clicks inside 3s to confirm */
         if (isCustom) {
           var del = mkBtn('del', 'حذف ' + name, trashIcon);
-          /* Sits next to the grip so the pair reads [swap, delete] on screen */
           ctl.insertBefore(del, grip);
           var armed = false, armT = null;
           delDisarms.push(function () { armed = false; clearTimeout(armT); del.classList.remove('arm'); });
@@ -626,7 +590,7 @@
       updateMoveButtons();
 
       function setSort(on) {
-        disarmDels(); /* a half-confirmed delete never survives leaving/entering reorder mode */
+        disarmDels();
         document.body.classList.toggle('sorting', on);
         sortBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
         sortBtn.setAttribute('aria-label', on ? 'پایان مرتب‌سازی' : 'مرتب‌سازی');
@@ -651,7 +615,6 @@
         refreshControls(); count.textContent = 'ترتیب به حالت اولیه برگشت';
       });
 
-      /* "+": add a user button. Validated, built like the built-in cards, saved instantly. */
       var addBtn = document.getElementById('add');
       var dlg = document.getElementById('add-dialog');
       var form = document.getElementById('add-form');
