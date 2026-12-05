@@ -250,7 +250,7 @@
       </div>
     </div>
 
-    <p class="count" id="count" aria-live="polite"></p>
+    <p class="count sr" id="count" aria-live="polite"></p>
 
     <section class="group" id="g-all" aria-labelledby="h-all">
 
@@ -377,7 +377,8 @@
           g.hidden = !g.querySelector('[data-search]:not([hidden])') || !!(g.querySelector('li') && !g.querySelector('li:not([hidden])'));
         });
         empty.hidden = shown > 0;
-        count.textContent = q ? (shown ? fa(shown) + ' مورد پیدا شد' : '') : fa(items.length) + ' سامانه';
+        /* No visible count line: results are announced to screen readers only */
+        count.textContent = q && shown ? fa(shown) + ' مورد پیدا شد' : '';
       }
       search.addEventListener('input', update);
       search.addEventListener('keydown', function (e) { if (e.key === 'Escape' && search.value) { search.value = ''; update(); } });
