@@ -80,7 +80,7 @@
     h1 { font-family: var(--title); font-size: clamp(24px, 4.5vw, 36px); line-height: 1.5; margin: clamp(24px, 5vw, 40px) 0 6px; font-weight: 400; letter-spacing: 0; }
     .subtitle { margin: 0; color: var(--muted); font-size: 15px; max-width: 64ch; }
 
-    .find { margin: 24px 0 6px; display: flex; gap: 8px; align-items: stretch; }
+    .find { margin: 24px 0 18px; display: flex; gap: 8px; align-items: stretch; }
     .field { position: relative; flex: 1; }
     .search {
       width: 100%; min-height: 48px; font: inherit; font-weight: 700; font-size: 15px; color: var(--ink);
@@ -164,7 +164,7 @@
       /* Toolbar always gets its own full-width row and the reset button's slot is
          always reserved (invisible until sorting mode), so nothing shifts or re-wraps. */
       .tools { width: 100%; display: flex; flex-wrap: nowrap; gap: 8px; }
-      .uni { text-align: center; }
+      .uni { text-align: center; width: 100%; }
       #sort { order: 1; }
       #reset { order: 2; }
       #theme { order: 3; }
