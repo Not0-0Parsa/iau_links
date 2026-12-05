@@ -141,6 +141,10 @@
     .cb.arm { background: var(--danger); border-color: var(--danger); color: #fff; }
     .cb.arm:hover { background: var(--danger); border-color: var(--danger); }
     .grip { margin-inline-start: auto; width: 56px; cursor: grab; touch-action: none; user-select: none; }
+    /* On user-added cards the delete button takes the far-end slot and the grip
+       comes out of it, so the pair sits together reading [swap, delete]. */
+    li[data-custom] .grip { margin-inline-start: 0; }
+    li[data-custom] .cb.del { margin-inline-start: auto; }
     body.sorting .row { pointer-events: none; border-style: dashed; box-shadow: none; }
     body.sorting .row:hover,
     body.sorting .dir > li.dragging .row { box-shadow: none; }
@@ -167,9 +171,13 @@
     .add-dialog input {
       font: inherit; font-weight: 700; font-size: 15px; color: var(--ink);
       background: transparent; border: 2px solid var(--ink); border-radius: 6px;
-      padding: 10px 14px; min-height: 44px; width: 100%;
+      padding: 0 14px; height: 44px; width: 100%;
+      line-height: 40px; /* fixed line box centers the typed text vertically */
     }
     .add-dialog input::placeholder { color: var(--muted); opacity: 1; }
+    /* The URL field holds Latin text: a font whose Latin glyphs sit centered,
+       instead of B Nazanin's high-riding Latin fallback */
+    .add-dialog #add-url { font-family: Tahoma, "B Nazanin", "Times New Roman", sans-serif; }
     .add-dialog .dlg-err { margin: 0; font-size: 13px; color: var(--danger); font-weight: 700; }
     .dlg-btns { display: flex; gap: 8px; margin-top: 4px; }
     .dlg-primary, .dlg-cancel {
@@ -242,7 +250,7 @@
       </div>
     </div>
 
-    <h1>دسترسی سریع به سامانه‌های دانشگاه</h1>
+    <h1>دسترسی سریع سامانه‌های دانشگاه</h1>
     <div class="find">
       <div class="field">
         <label class="sr" for="search">جست‌وجوی سامانه یا خدمت</label>
@@ -394,6 +402,11 @@
          Declared before restoreOrder, which builds cards as the page loads. */
       var linkIcon = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
       var trashIcon = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+
+      /* Every delete button registers a disarm here, so leaving reorder mode
+         always resets the two-click confirmation state. */
+      var delDisarms = [];
+      function disarmDels() { delDisarms.forEach(function (f) { f(); }); }
 
       /* User-added cards are stored in localStorage too, as records {u,n,d,s}
          (url, name, description, search text) and rebuilt on every load. */
@@ -580,8 +593,10 @@
         /* User-added cards also get a delete control: two clicks inside 3s to confirm */
         if (isCustom) {
           var del = mkBtn('del', 'حذف ' + name, trashIcon);
-          ctl.appendChild(del);
+          /* Sits next to the grip so the pair reads [swap, delete] on screen */
+          ctl.insertBefore(del, grip);
           var armed = false, armT = null;
+          delDisarms.push(function () { armed = false; clearTimeout(armT); del.classList.remove('arm'); });
           del.addEventListener('click', function () {
             if (!armed) {
               armed = true; del.classList.add('arm');
@@ -602,6 +617,7 @@
       updateMoveButtons();
 
       function setSort(on) {
+        disarmDels(); /* a half-confirmed delete never survives leaving/entering reorder mode */
         document.body.classList.toggle('sorting', on);
         sortBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
         sortBtn.setAttribute('aria-label', on ? 'پایان مرتب‌سازی' : 'مرتب‌سازی');
